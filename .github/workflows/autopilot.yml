@@ -1,0 +1,72 @@
+name: autopilot
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "open | midday | exit | mark | report | inbox | site"
+        required: true
+        default: site
+  schedule:
+    - cron: "40 13 * * MON-FRI"
+    - cron: "50 14 * * MON-FRI"
+    - cron: "10 17 * * MON-FRI"
+    - cron: "40 20 * * MON-FRI"
+    - cron: "40 21 * * MON-FRI"
+    - cron: "35 * * * *"
+concurrency:
+  group: autopilot
+  cancel-in-progress: false
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --python 3.11 --frozen || uv sync --python 3.11
+      - name: Pick job
+        id: pick
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            J=$(uv run python -c "import trigger; print(trigger.job_for('${{ github.event.schedule }}'))")
+          else
+            J="${{ github.event.inputs.job }}"
+          fi
+          echo "job=$J" >> "$GITHUB_OUTPUT"
+          echo "Job: $J (trigger: ${{ github.event_name }})"
+      - name: Run job
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          ALPACA_ACCOUNT_NUMBER: ${{ secrets.ALPACA_ACCOUNT_NUMBER }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BOT_GMAIL_ADDRESS: ${{ secrets.BOT_GMAIL_ADDRESS }}
+          BOT_GMAIL_APP_PASSWORD: ${{ secrets.BOT_GMAIL_APP_PASSWORD }}
+          REPORT_TO: ${{ secrets.REPORT_TO }}
+          ALLOWED_SENDER: ${{ secrets.ALLOWED_SENDER }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          echo "trigger=${{ github.event_name }} job=${{ steps.pick.outputs.job }} at $(date -u +%FT%TZ)"
+          if [ "${{ steps.pick.outputs.job }}" != "none" ]; then uv run python -m autopilot ${{ steps.pick.outputs.job }}; fi
+          uv run python -m autopilot site
+      - name: Tests and secret scan (must pass before publishing)
+        run: |
+          uv run pytest -q
+          uv run python scripts/secret_scan.py site data
+      - name: Commit data back
+        run: |
+          git config user.name "autopilot-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data site
+          git diff --cached --quiet || git commit -m "data: ${{ steps.pick.outputs.job }} $(date -u +%FT%TZ)"
+          for i in 1 2 3; do git pull --rebase -X ours && git push && break; sleep 5; done
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
