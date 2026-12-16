@@ -30,6 +30,9 @@ def main() -> int:
         print(r.pop("preview", "") or json.dumps(r, indent=2))
     elif job == "inbox":
         print(json.dumps(inbox.run(dry_run=dry), indent=2, default=str))
+    elif job == "linkcheck":
+        from . import linkcheck
+        print(json.dumps(linkcheck.run(), indent=2))
     elif job == "site":
         print(len(site.build()), "pages")
     else:

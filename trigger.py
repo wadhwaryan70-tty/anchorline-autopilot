@@ -21,6 +21,7 @@ GITHUB_CRONS = {   # GitHub schedule backup, 10 minutes later (harmless: run_id 
     "exit": "40 20 * * MON-FRI",
     "mark": "40 21 * * MON-FRI",
     "inbox": "35 * * * *",
+    "linkcheck": "50 12 * * MON-FRI",
 }
 
 

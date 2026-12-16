@@ -15,6 +15,7 @@ on:
     - cron: "55 19 * * MON-FRI"
     - cron: "40 20 * * MON-FRI"
     - cron: "40 21 * * MON-FRI"
+    - cron: "50 12 * * MON-FRI"
     - cron: "35 * * * *"
 concurrency:
   group: autopilot
