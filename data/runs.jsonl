@@ -10,3 +10,4 @@
 {"ts": "2026-12-16T18:36:05+00:00", "run_id": "2026-12-16-pm", "job": "pm", "status": "done", "dry_run": false, "buys": 0, "errors": []}
 {"ts": "2026-12-16T19:51:04+00:00", "run_id": "2026-12-16-late", "job": "late", "status": "started", "dry_run": false}
 {"ts": "2026-12-16T19:52:18+00:00", "run_id": "2026-12-16-late", "job": "late", "status": "done", "dry_run": false, "buys": 0, "errors": []}
+{"ts": "2026-12-16T23:29:53+00:00", "run_id": "2026-12-16-inbox-1829", "job": "inbox", "status": "done", "messages": 0}
