@@ -27,6 +27,16 @@ def sources() -> dict:
     return yaml.safe_load((CONFIG / "sources.yaml").read_text())["sources"]
 
 
+def publisher_ok(url: str) -> bool:
+    """Reputable publisher that opens signed out, or a company investor-relations host."""
+    from urllib.parse import urlparse
+    y = yaml.safe_load((CONFIG / "sources.yaml").read_text())
+    host = urlparse(url).netloc.lower().removeprefix("www.")
+    if any(host == d or host.endswith("." + d) for d in y.get("publisher_allowlist", [])):
+        return True
+    return any(host.startswith(p) for p in y.get("company_ir_prefixes", []))
+
+
 def universe() -> dict[str, dict]:
     with open(CONFIG / "universe.csv") as f:
         rows = list(csv.DictReader(f))

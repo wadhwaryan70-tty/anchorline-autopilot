@@ -3,7 +3,7 @@ from __future__ import annotations
 import hashlib, html, os, re
 from datetime import datetime, timedelta, timezone
 import feedparser, httpx
-from .. import broker
+from .. import broker, config
 
 UA_BROWSER = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36"
 
@@ -29,7 +29,7 @@ def alpaca_news(symbols: list[str], hours: int = 24) -> list[dict]:
     for i in range(0, len(symbols), 40):
         for n in broker.news(symbols[i:i + 40], start):
             syms = [s for s in n.get("symbols", []) if s in symbols]
-            if not syms or not n.get("url"):
+            if not syms or not n.get("url") or not config.publisher_ok(n["url"]):
                 continue
             # index-list / roundup guard: items tagged with many symbols are rarely about one company
             if len(n.get("symbols", [])) > 4:
@@ -57,7 +57,7 @@ def yahoo_rss(symbols: list[str], hours: int = 24) -> list[dict]:
                     pub = datetime(*e.published_parsed[:6], tzinfo=timezone.utc)
                 except Exception:  # noqa: BLE001
                     continue
-                if pub < cutoff or not e.get("link"):
+                if pub < cutoff or not e.get("link") or not config.publisher_ok(e.link):
                     continue
                 out.append(_item("yahoo_rss", e.link, e.get("title", ""), pub.isoformat(), [s],
                                  f"{e.get('title','')}. {e.get('summary','')}"))

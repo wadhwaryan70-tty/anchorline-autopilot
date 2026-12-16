@@ -21,3 +21,24 @@ sources:
     rationale: Primary source; highest prior. Enabled only when SEC_USER_AGENT is set.
     prior: {alpha: 4, beta: 2}
     rate_limit: 10 requests/s (SEC fair access)
+# Publisher allowlist: links must open signed out (tested HTTP 200 on 16 Dec 2026) and be reputable.
+# businesswire / globenewswire / marketscreener / finanzen return 403 to automated checks, so they are excluded.
+publisher_allowlist:
+  - prnewswire.com
+  - newswire.ca
+  - accessnewswire.com
+  - morningstar.com
+  - markets.businessinsider.com
+  - moomoo.com
+  - futunn.com
+  - investegate.co.uk
+  - reuters.com
+  - apnews.com
+  - cnbc.com
+  - marketwatch.com
+  - finance.yahoo.com
+  - barrons.com
+  - nasdaq.com
+  - benzinga.com
+  - sec.gov
+company_ir_prefixes: ["about.", "investor.", "investors.", "ir.", "news.", "newsroom."]

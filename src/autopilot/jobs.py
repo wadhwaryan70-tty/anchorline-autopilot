@@ -233,10 +233,15 @@ def find_and_buy(ctx, run_id: str, job: str, today: str, dry_run: bool) -> dict:
             log.append("rejections", {"run_id": run_id, "symbol": d.symbol, "side": "buy", "codes": ["NO_CITED_ITEM"]})
             nrej += 1
             continue
-        lead = sorted(used, key=lambda it: -it["trust"])[0]
-        status, page = verify.check_url(lead["url"])
         names = uni[d.symbol]["names"]
-        content_ok = verify.mentions(page, d.symbol, names) or verify.mentions(lead["title"] + " " + lead["text"], d.symbol, names)
+        lead, status, content_ok = None, 0, False
+        for cand in sorted(used, key=lambda it: -it["trust"]):      # first cited item whose link opens and matches
+            st, page = verify.check_url(cand["url"])
+            cm = verify.mentions(page, d.symbol, names) or verify.mentions(cand["title"] + " " + cand["text"], d.symbol, names)
+            if lead is None or (st == 200 and cm):
+                lead, status, content_ok = cand, st, cm
+            if st == 200 and cm:
+                break
         quote_ok = verify.quote_in(d.quote, [it["title"] + " " + it["text"] for it in used] + [it["text"] for it in used] + [it["title"] for it in used])
         q = quotes.get(d.symbol) or {}
         bid, ask = float(q.get("bp") or 0), float(q.get("ap") or 0)
