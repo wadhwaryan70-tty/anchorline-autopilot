@@ -60,7 +60,7 @@ def compose(today: str | None = None) -> tuple[str, str, str]:
     elif v["conditions"].get("paused"):
         L.append("  Paused by the investment head: no new entries; required exits still run.")
     else:
-        L.append("  Runs at 09:40 ET (20:10 IST) and 12:00 ET (22:30 IST) judge fresh news; exits at 15:30 ET (02:00 IST).")
+        L.append("  Judging runs at 09:40, 11:00, 12:00, 13:30 and 14:45 ET (20:10, 21:30, 22:30, 00:00 and 01:15 IST); exits at 15:30 ET (02:00 IST).")
     L.append("")
     c = v["conditions"]
     L.append(f"CONDITIONS (v{c['version']}, {c['source']}): max position {c['max_position_pct']}%, target {c['target_position_pct']}%, "
