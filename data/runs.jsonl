@@ -4,3 +4,5 @@
 {"ts": "2026-12-16T17:02:58+00:00", "run_id": "2026-12-16-midday", "job": "midday", "status": "done", "dry_run": false, "buys": 0, "errors": []}
 {"ts": "2026-12-16T17:35:45+00:00", "run_id": "2026-12-16-report", "job": "report", "status": "done"}
 {"ts": "2026-12-16T17:37:02+00:00", "run_id": "2026-12-16-inbox-1237", "job": "inbox", "status": "done", "messages": 0}
+{"ts": "2026-12-16T17:43:25+00:00", "run_id": "2026-12-16-mark", "job": "mark", "status": "started"}
+{"ts": "2026-12-16T17:43:27+00:00", "run_id": "2026-12-16-mark", "job": "mark", "status": "done", "errors": []}
