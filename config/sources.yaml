@@ -25,7 +25,6 @@ sources:
 # businesswire / globenewswire / marketscreener / finanzen return 403 to automated checks, so they are excluded.
 publisher_allowlist:
   - prnewswire.com
-  - newswire.ca
   - accessnewswire.com
   - morningstar.com
   - markets.businessinsider.com
