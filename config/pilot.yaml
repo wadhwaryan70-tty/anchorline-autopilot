@@ -1,0 +1,51 @@
+# Every pilot number lives here. Do not change without owner approval.
+pilot:
+  start_nav: 100000
+  window_start: "2026-12-14"
+  window_end: "2026-12-18"
+  trading_days: ["2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18"]
+  no_entry_days: ["2026-12-18"]
+  flatten_day: "2026-12-18"
+  completed_trade_target: 20
+sizing:
+  target_position_pct: 4.0
+  max_position_pct: 8.0        # entry maximum; 10% is the hard rule ceiling
+  hard_cap_pct: 10.0
+  trim_above_pct: 9.5
+  trim_to_pct: 8.0
+  max_open_positions: 12
+  max_new_entries_per_day: 8
+  cash_reserve_pct: 10.0
+exits:
+  target_hold_days: 1          # exit at the first exit run on day 1
+  max_hold_days: 3             # legal limit (entry day = 0); forced exit by day 2 close in practice
+  stop_loss_pct: 4.0
+  take_profit_pct: 6.0
+risk:
+  min_confidence: 0.6
+  min_price: 5.0
+  min_avg_volume: 25000        # IEX-only volume (free feed) is ~2-3% of consolidated; 25k IEX is roughly 1M consolidated
+  max_spread_pct: 3.0          # free Alpaca data is IEX only, so quoted spreads look wide
+  max_news_age_hours: 18
+  max_chase_pct: 6.0
+  max_positions_per_event: 2
+  day_loss_stop_pct: 3.0
+  window_loss_stop_pct: 5.0
+  liquidate_drawdown_pct: 10.0
+  low_trust_threshold: 0.4
+llm:
+  provider: gemini
+  model: "gemini-3.5-flash"
+  fallback_model: "gemini-3.5-flash-lite"
+  timeout_s: 90
+  retry_waits_s: [5, 20, 60]
+  max_symbols_per_call: 25
+  # USD per 1M tokens, used only for the daily cost line
+  price_in_per_m: 0.30
+  price_out_per_m: 2.50
+report:
+  report_time_ist: "19:00"
+  subject_prefix: "[Anchorline Pilot]"
+dashboard:
+  stale_hours: 26
+  showcase_family: "F01"

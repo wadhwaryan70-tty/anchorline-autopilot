@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% from "macros.html" import pct, usd, link %}
+{% block body %}
+<section><h2>{{ fam.family_name }}</h2>
+<p>Your family's share of the pilot portfolio is <b>{{ '%.0f'|format(fam.share_pct) }}%</b>.</p>
+<div class="kpis">
+<div class="kpi"><div class="l">Your share's value</div><div class="v">{{ usd(v.nav * fam.share_pct / 100) }}</div></div>
+<div class="kpi"><div class="l">Started at</div><div class="v">{{ usd(v.start_nav * fam.share_pct / 100) }}</div></div>
+<div class="kpi"><div class="l">Gain or loss</div><div class="v">{{ usd((v.nav - v.start_nav) * fam.share_pct / 100) }}</div></div>
+<div class="kpi"><div class="l">Change</div><div class="v">{{ pct(v.ret_pct) }}</div></div>
+</div>
+<p class="mute">Every family shares the same trades in proportion to its share. This is simulated money in a practice (paper) account.</p>
+</section>
+<section><h2>What the portfolio holds now</h2><div class="tw"><table><thead><tr><th>Company</th><th class="n">Your share of the holding</th><th class="n">Up or down since bought</th><th>Must be sold by</th></tr></thead><tbody>
+{% for t in v.open %}{% set p = (v.positions|selectattr('symbol','equalto',t.symbol)|list) %}<tr><td>{{ t.symbol }}</td><td class="n">{% if p %}{{ usd(p[0].market_value * fam.share_pct / 100) }}{% endif %}</td><td class="n">{% if p %}{{ pct(p[0].unrealized_plpc*100) }}{% endif %}</td><td>{{ t.forced_exit_by }}</td></tr>{% else %}<tr><td colspan="4" class="mute">Nothing held right now (all cash).</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section><h2>Trades (why the system bought, and what happened)</h2><div class="tw"><table><thead><tr><th>Company</th><th>Why it bought</th><th class="n">Result (profit or loss) for your share</th><th>News</th></tr></thead><tbody>
+{% for t in v.trades|reverse %}<tr><td>{{ t.symbol }}<br><span class="mute">bought {{ t.entry_day }}{% if t.status=='closed' %}, sold {{ t.exit_day }}{% endif %}</span></td><td>{{ t.reason }}</td><td class="n">{% if t.status=='closed' %}{{ usd(t.pnl * fam.share_pct / 100) }} ({{ pct(t.ret_pct) }}){% else %}still held{% endif %}</td><td>{{ link(t.url, 'read the news') }}</td></tr>{% else %}<tr><td colspan="4" class="mute">No trades yet.</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section><h2>All family pages</h2><p>{% for f in v.families %}<a href="{{ root }}family/{{ f.family_id }}/">{{ f.family_id }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p></section>
+{% endblock %}

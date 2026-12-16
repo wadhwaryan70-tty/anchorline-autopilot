@@ -1,0 +1,14 @@
+# Ceilings no email can exceed. A field not listed here cannot be changed by email at all.
+max_position_pct:        {min: 1.0,  max: 8.0}
+target_position_pct:     {min: 0.5,  max: 6.0}
+max_hold_days:           {min: 0,    max: 3}
+max_open_positions:      {min: 0,    max: 12}
+max_new_entries_per_day: {min: 0,    max: 10}
+cash_reserve_pct:        {min: 10.0, max: 100.0}
+stop_loss_pct:           {min: 1.0,  max: 8.0}
+min_confidence:          {min: 0.5,  max: 0.99}
+sector_blocklist:        {type: list}
+symbol_blocklist:        {type: list}
+symbol_watchlist:        {type: list}
+paused:                  {type: bool}
+report_time_ist:         {type: time}

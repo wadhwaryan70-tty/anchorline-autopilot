@@ -1,0 +1,23 @@
+{% macro pct(x, d=2) %}{% if x is none %}<span class="mute">n/a</span>{% else %}<span class="{{ 'up' if x >= 0 else 'dn' }}">{{ '%+.*f'|format(d, x) }}%</span>{% endif %}{% endmacro %}
+{% macro usd(x) %}{% if x is none %}n/a{% else %}${{ '{:,.2f}'.format(x) }}{% endif %}{% endmacro %}
+{% macro link(url, text) %}<a href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ text }}</a>{% endmacro %}
+{% macro chart(series, start_nav) %}
+{% set W=720 %}{% set H=200 %}
+{% if series|length < 1 %}<p class="mute">Equity chart appears after the first end-of-day snapshot.</p>{% else %}
+{% set vals = [] %}{% for p in series %}{% set _ = vals.append((p.nav/start_nav-1)*100) %}{% if p.spy and p.spy0 %}{% set _ = vals.append((p.spy/p.spy0-1)*100) %}{% endif %}{% endfor %}{% set _ = vals.append(0) %}
+{% set lo = vals|min - 0.5 %}{% set hi = vals|max + 0.5 %}{% set n = series|length %}
+<svg viewBox="0 0 {{ W }} {{ H }}" width="100%" role="img" aria-label="Portfolio return versus SPY, percent since start">
+<line x1="40" x2="{{ W-10 }}" y1="{{ 10 + (hi-0)/(hi-lo)*(H-40) }}" y2="{{ 10 + (hi-0)/(hi-lo)*(H-40) }}" stroke="#1f2a36"/>
+<text x="4" y="{{ 14 }}">{{ '%+.1f'|format(hi) }}%</text><text x="4" y="{{ H-30 }}">{{ '%+.1f'|format(lo) }}%</text>
+{% set pts=[] %}{% set spts=[] %}
+{% for p in series %}{% set x = 40 + (loop.index0 * (W-60) / ((n-1) if n>1 else 1)) %}
+{% set _ = pts.append('%.1f,%.1f'|format(x, 10 + (hi-((p.nav/start_nav-1)*100))/(hi-lo)*(H-40))) %}
+{% if p.spy and p.spy0 %}{% set _ = spts.append('%.1f,%.1f'|format(x, 10 + (hi-((p.spy/p.spy0-1)*100))/(hi-lo)*(H-40))) %}{% endif %}
+<text x="{{ x-14 }}" y="{{ H-8 }}">{{ p.day[5:] }}</text>{% endfor %}
+<polyline fill="none" stroke="#58a6ff" stroke-width="2" points="{{ pts|join(' ') }}"/>
+{% if spts %}<polyline fill="none" stroke="#8b9bab" stroke-dasharray="4 3" stroke-width="1.5" points="{{ spts|join(' ') }}"/>{% endif %}
+{% for p in pts %}{% set xy=p.split(',') %}<circle cx="{{ xy[0] }}" cy="{{ xy[1] }}" r="3" fill="#58a6ff"/>{% endfor %}
+</svg>
+<p class="mute" style="margin:4px 0 0">Solid: portfolio. Dashed: SPY. Percent change since the 14 Dec start.</p>
+{% endif %}
+{% endmacro %}

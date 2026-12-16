@@ -1,0 +1,48 @@
+{% extends "base.html" %}{% from "macros.html" import pct, usd, link, chart %}
+{% block body %}
+<div class="kpis">
+<div class="kpi"><div class="l">NAV</div><div class="v">{{ usd(v.nav) }}</div></div>
+<div class="kpi"><div class="l">Return since start</div><div class="v">{{ pct(v.ret_pct) }}</div></div>
+<div class="kpi"><div class="l">SPY same period</div><div class="v">{{ pct(v.spy_ret_pct) }}</div></div>
+<div class="kpi"><div class="l">Completed trades</div><div class="v">{{ v.completed }} / {{ v.target }}</div></div>
+<div class="kpi"><div class="l">Win rate</div><div class="v">{% if v.win_rate is none %}<span class="mute">n/a</span>{% else %}{{ '%.0f'|format(v.win_rate) }}%{% endif %}</div></div>
+<div class="kpi"><div class="l">Largest position</div><div class="v">{{ '%.1f'|format(v.largest_pct) }}%</div></div>
+</div>
+{% if v.errors %}<section><h2>Errors (latest)</h2><div class="tw"><table><thead><tr><th>Time (UTC)</th><th>Run</th><th>Stage</th><th>Error</th></tr></thead><tbody>{% for e in v.errors|reverse %}{% if loop.index <= 8 %}<tr><td>{{ e.ts[:16] }}</td><td>{{ e.run_id }}</td><td>{{ e.stage }}</td><td>{{ e.error }}</td></tr>{% endif %}{% endfor %}</tbody></table></div></section>{% endif %}
+<div class="grid2">
+<section><h2>Equity vs SPY</h2>{{ chart(v.series, v.start_nav) }}</section>
+<section><h2>Pace</h2><table><tbody>
+<tr><td>Completed trades</td><td class="n">{{ v.completed }} of {{ v.target }}</td></tr>
+<tr><td>Open positions</td><td class="n">{{ v.open|length }}</td></tr>
+<tr><td>Sessions left (incl. today)</td><td class="n">{{ v.sessions_left }}</td></tr>
+<tr><td>Entry sessions left</td><td class="n">{{ v.entry_sessions_left }}</td></tr>
+<tr><td>Entries needed per entry session</td><td class="n">{% if v.required_per_session is none %}n/a{% else %}{{ '%.1f'|format(v.required_per_session) }}{% endif %}</td></tr>
+<tr><td>Realised P&amp;L</td><td class="n">{{ usd(v.realized_pnl) }}</td></tr>
+</tbody></table><p class="mute">Pace never lowers the evidence bar. Quiet sessions are allowed.</p></section>
+</div>
+<section><h2>Open positions</h2><div class="tw"><table><thead><tr><th>Symbol</th><th class="n">Qty</th><th class="n">Entry</th><th class="n">Last</th><th class="n">P&amp;L</th><th class="n">% NAV</th><th>Entered</th><th>Forced exit by</th><th>Reason</th></tr></thead><tbody>
+{% for t in v.open %}{% set p = (v.positions|selectattr('symbol','equalto',t.symbol)|list) %}<tr><td><b>{{ t.symbol }}</b></td><td class="n">{{ t.qty|int }}</td><td class="n">{{ usd(t.entry_price) }}</td><td class="n">{% if p %}{{ usd(p[0].current_price) }}{% else %}n/a{% endif %}</td><td class="n">{% if p %}{{ pct(p[0].unrealized_plpc*100) }}{% else %}n/a{% endif %}</td><td class="n">{% if p %}{{ '%.1f'|format(p[0].market_value / v.nav * 100) }}%{% else %}n/a{% endif %}</td><td>{{ t.entry_day }}</td><td>{{ t.forced_exit_by }}</td><td>{{ t.reason }} {{ link(t.url, 'source') }}</td></tr>{% else %}<tr><td colspan="9" class="mute">No open positions.</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section><h2>Every trade</h2><div class="tw"><table><thead><tr><th>Symbol</th><th>Status</th><th>Entry</th><th>Exit</th><th class="n">Size % NAV</th><th class="n">Return</th><th class="n">P&amp;L</th><th>Reason and evidence</th><th>Source (trust at decision)</th></tr></thead><tbody>
+{% for t in v.trades|reverse %}<tr><td><b>{{ t.symbol }}</b><br><span class="tag">{{ t.event_type }}</span></td><td>{{ t.status }}</td><td>{{ t.entry_day }}<br>{{ usd(t.entry_price) }}</td><td>{% if t.status=='closed' %}{{ t.exit_day }}<br>{{ usd(t.exit_price) }}<br><span class="mute">{{ t.exit_reason }}</span>{% else %}by {{ t.forced_exit_by }}{% endif %}</td><td class="n">{{ t.size_pct_nav if t.size_pct_nav is not none else 'n/a' }}</td><td class="n">{% if t.status=='closed' %}{{ pct(t.ret_pct) }}{% else %}open{% endif %}</td><td class="n">{% if t.status=='closed' %}{{ usd(t.pnl) }}{% endif %}</td><td>{{ t.reason }}<br><span class="q">“{{ t.quote }}”</span></td><td>{{ link(t.url, t.title or 'news link') }}<br><span class="mute">{{ t.source }} · {{ '%.2f'|format(t.trust_at_decision or 0) }} · conf {{ '%.2f'|format(t.confidence or 0) }}</span></td></tr>{% else %}<tr><td colspan="9" class="mute">No trades yet.</td></tr>{% endfor %}
+</tbody></table></div></section>
+<div class="grid2">
+<section><h2>Conditions in force (v{{ v.conditions.version }}, {{ v.conditions.source }})</h2><table><tbody>
+{% for k in ['paused','max_position_pct','target_position_pct','max_hold_days','max_open_positions','max_new_entries_per_day','cash_reserve_pct','stop_loss_pct','min_confidence','sector_blocklist','symbol_blocklist','symbol_watchlist','report_time_ist'] %}<tr><td>{{ k }}</td><td class="n">{{ v.conditions[k] }}</td></tr>{% endfor %}
+</tbody></table>
+<h2 style="margin-top:12px">Conditions timeline</h2>{% for c in v.conditions_log %}<p>v{{ c.version }} · {{ c.ts[:16] }} UTC · {{ c.summary }}</p>{% else %}<p class="mute">No changes received. Defaults from config.</p>{% endfor %}</section>
+<section><h2>Source registry and trust</h2><table><thead><tr><th>Source</th><th>Type</th><th class="n">Weight</th><th class="n">α/β</th><th class="n">Closed trades</th></tr></thead><tbody>
+{% for n, s in v.sources.items() %}{% set t = v.trust.get(n, {}) %}<tr><td>{{ n }}</td><td class="mute">{{ s.type }}</td><td class="n">{{ '%.2f'|format(t.weight or 0) }}</td><td class="n">{{ '%.0f'|format(t.alpha or 0) }}/{{ '%.0f'|format(t.beta or 0) }}</td><td class="n">{{ t.n or 0 }}</td></tr>{% endfor %}
+</tbody></table><p class="mute">Weight = 0.2 + 0.8 × α/(α+β). A closed trade that beats a 0.10% hurdle and SPY adds to α; otherwise β.</p></section>
+</div>
+<section><h2>Gate rejections (latest)</h2><div class="tw"><table><thead><tr><th>Run</th><th>Symbol</th><th>Side</th><th>Codes</th><th>Note</th></tr></thead><tbody>
+{% for r in v.rejections|reverse %}{% if loop.index <= 25 %}<tr><td>{{ r.run_id }}</td><td>{{ r.symbol }}</td><td>{{ r.side }}</td><td>{{ r.codes|join(', ') }}</td><td class="mute">{{ r.reason or r.why or '' }}</td></tr>{% endif %}{% else %}<tr><td colspan="5" class="mute">None.</td></tr>{% endfor %}
+</tbody></table></div></section>
+<div class="grid2">
+<section><h2>Job health</h2><table><thead><tr><th>Job</th><th>Last success (UTC)</th></tr></thead><tbody>{% for j in ['open','midday','exit','mark','report','inbox'] %}<tr><td>{{ j }}</td><td>{{ (v.health.get(j) or 'never')[:16] }}</td></tr>{% endfor %}</tbody></table></section>
+<section><h2>Daily cost to run</h2><table><thead><tr><th>Day</th><th class="n">LLM calls</th><th class="n">Tokens in/out</th><th class="n">LLM</th><th class="n">Infra</th><th class="n">Total</th></tr></thead><tbody>
+{% for c in v.costs %}<tr><td>{{ c.day }}</td><td class="n">{{ c.llm_calls }}</td><td class="n">{{ c.in_tokens }}/{{ c.out_tokens }}</td><td class="n">${{ '%.4f'|format(c.llm_usd) }}</td><td class="n">$0.00</td><td class="n">${{ '%.4f'|format(c.total_usd) }}</td></tr>{% else %}<tr><td colspan="6" class="mute">First cost row after the first end-of-day mark.</td></tr>{% endfor %}
+<tr><td colspan="5"><b>Cumulative</b></td><td class="n"><b>${{ '%.4f'|format(v.cum_cost) }}</b></td></tr></tbody></table>
+<p class="mute">Email log: {{ v.email_log|selectattr('kind','equalto','verified')|list|length }} verified, {{ v.email_log|selectattr('kind','equalto','ignored')|list|length }} ignored (logged by hash only).</p></section>
+</div>
+{% endblock %}

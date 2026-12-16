@@ -1,0 +1,81 @@
+symbol,name,aliases,sector
+AAPL,Apple,Apple Inc,Technology
+MSFT,Microsoft,Microsoft Corp,Technology
+NVDA,Nvidia,NVIDIA Corp,Technology
+AMZN,Amazon,Amazon.com,Consumer
+GOOGL,Alphabet,Google,Communication
+META,Meta Platforms,Meta|Facebook,Communication
+TSLA,Tesla,Tesla Inc,Consumer
+AVGO,Broadcom,Broadcom Inc,Technology
+AMD,Advanced Micro Devices,AMD,Technology
+INTC,Intel,Intel Corp,Technology
+ORCL,Oracle,Oracle Corp,Technology
+CRM,Salesforce,Salesforce Inc,Technology
+ADBE,Adobe,Adobe Inc,Technology
+CSCO,Cisco,Cisco Systems,Technology
+QCOM,Qualcomm,Qualcomm Inc,Technology
+MU,Micron,Micron Technology,Technology
+IBM,IBM,International Business Machines,Technology
+NFLX,Netflix,Netflix Inc,Communication
+DIS,Disney,Walt Disney,Communication
+UBER,Uber,Uber Technologies,Technology
+PLTR,Palantir,Palantir Technologies,Technology
+SHOP,Shopify,Shopify Inc,Technology
+NOW,ServiceNow,ServiceNow Inc,Technology
+PANW,Palo Alto Networks,Palo Alto,Technology
+CRWD,CrowdStrike,CrowdStrike Holdings,Technology
+SNOW,Snowflake,Snowflake Inc,Technology
+JPM,JPMorgan,JPMorgan Chase,Financials
+BAC,Bank of America,BofA,Financials
+WFC,Wells Fargo,Wells Fargo & Co,Financials
+GS,Goldman Sachs,Goldman,Financials
+MS,Morgan Stanley,Morgan Stanley,Financials
+C,Citigroup,Citi,Financials
+V,Visa,Visa Inc,Financials
+MA,Mastercard,Mastercard Inc,Financials
+PYPL,PayPal,PayPal Holdings,Financials
+SCHW,Charles Schwab,Schwab,Financials
+UNH,UnitedHealth,UnitedHealth Group,Healthcare
+JNJ,Johnson & Johnson,J&J,Healthcare
+LLY,Eli Lilly,Lilly,Healthcare
+PFE,Pfizer,Pfizer Inc,Healthcare
+MRK,Merck,Merck & Co,Healthcare
+ABBV,AbbVie,AbbVie Inc,Healthcare
+BMY,Bristol-Myers Squibb,Bristol Myers,Healthcare
+AMGN,Amgen,Amgen Inc,Healthcare
+GILD,Gilead,Gilead Sciences,Healthcare
+MRNA,Moderna,Moderna Inc,Healthcare
+CVS,CVS Health,CVS,Healthcare
+WMT,Walmart,Walmart Inc,Consumer
+COST,Costco,Costco Wholesale,Consumer
+HD,Home Depot,Home Depot Inc,Consumer
+NKE,Nike,Nike Inc,Consumer
+MCD,McDonald's,McDonalds,Consumer
+SBUX,Starbucks,Starbucks Corp,Consumer
+KO,Coca-Cola,Coca Cola,Consumer
+PEP,PepsiCo,Pepsi,Consumer
+PG,Procter & Gamble,P&G,Consumer
+TGT,Target,Target Corp,Consumer
+LULU,Lululemon,Lululemon Athletica,Consumer
+FDX,FedEx,FedEx Corp,Industrials
+UPS,UPS,United Parcel Service,Industrials
+BA,Boeing,Boeing Co,Industrials
+CAT,Caterpillar,Caterpillar Inc,Industrials
+GE,GE Aerospace,General Electric,Industrials
+LMT,Lockheed Martin,Lockheed,Industrials
+RTX,RTX,Raytheon,Industrials
+DE,Deere,John Deere,Industrials
+XOM,Exxon Mobil,Exxon,Energy
+CVX,Chevron,Chevron Corp,Energy
+OXY,Occidental,Occidental Petroleum,Energy
+F,Ford,Ford Motor,Consumer
+GM,General Motors,GM,Consumer
+T,AT&T,AT&T Inc,Communication
+VZ,Verizon,Verizon Communications,Communication
+MSTR,Strategy,MicroStrategy,Technology
+COIN,Coinbase,Coinbase Global,Financials
+SMCI,Super Micro Computer,Supermicro,Technology
+ARM,Arm Holdings,Arm,Technology
+MRVL,Marvell,Marvell Technology,Technology
+ACN,Accenture,Accenture plc,Technology
+DAL,Delta Air Lines,Delta,Industrials

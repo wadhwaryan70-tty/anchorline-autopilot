@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% from "macros.html" import pct, usd, chart %}
+{% block body %}
+<div class="kpis">
+<div class="kpi"><div class="l">Portfolio value</div><div class="v">{{ usd(v.nav) }}</div></div>
+<div class="kpi"><div class="l">Return</div><div class="v">{{ pct(v.ret_pct) }}</div></div>
+<div class="kpi"><div class="l">vs SPY</div><div class="v">{% if v.spy_ret_pct is none %}<span class="mute">n/a</span>{% else %}{{ pct(v.ret_pct - v.spy_ret_pct) }}{% endif %}</div></div>
+<div class="kpi"><div class="l">Completed trades</div><div class="v">{{ v.completed }} / {{ v.target }}</div></div>
+<div class="kpi"><div class="l">Win rate</div><div class="v">{% if v.win_rate is none %}<span class="mute">n/a</span>{% else %}{{ '%.0f'|format(v.win_rate) }}%{% endif %}</div></div>
+<div class="kpi"><div class="l">Largest position</div><div class="v">{{ '%.1f'|format(v.largest_pct) }}% <span class="mute" style="font-size:12px">cap 10%</span></div></div>
+</div>
+<section><h2>Equity vs SPY</h2>{{ chart(v.series, v.start_nav) }}</section>
+<section><h2>Today's status</h2>
+<p>{% if v.halted %}<b class="dn">Halted.</b>{% elif v.conditions.paused %}<b>Paused by the investment head.</b>{% else %}Running. {{ v.open|length }} open position(s); {{ v.sessions_left }} session(s) left in the window.{% endif %}</p>
+<p>Rule compliance: largest position {{ '%.1f'|format(v.largest_pct) }}% of NAV (limit 10%); no margin, no shorting; every position cites a news link; all positions are closed within 3 trading days and by Fri 18 Dec close.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+# The system's own choice of public news sources. Trust prior = Beta(alpha, beta).
+sources:
+  alpaca_news:
+    type: wire (Benzinga via Alpaca News API, free with a paper account)
+    url: https://data.alpaca.markets/v1beta1/news
+    fetch: REST GET with paper keys, symbols in metadata
+    rationale: Symbols come from structured metadata, not headlines; links open signed out.
+    prior: {alpha: 3, beta: 2}
+    rate_limit: 200 requests/min
+  yahoo_rss:
+    type: aggregator RSS per ticker
+    url: https://feeds.finance.yahoo.com/rss/2.0/headline?s={symbol}&region=US&lang=en-US
+    fetch: RSS per symbol (symbol from the feed query, not the headline)
+    rationale: Free, no login, carries Reuters/AP/company press releases.
+    prior: {alpha: 2, beta: 2}
+    rate_limit: 1 request/s
+  sec_edgar_8k:
+    type: primary filing (8-K)
+    url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&output=atom
+    fetch: Atom feed, CIK mapped to symbol; needs SEC_USER_AGENT
+    rationale: Primary source; highest prior. Enabled only when SEC_USER_AGENT is set.
+    prior: {alpha: 4, beta: 2}
+    rate_limit: 10 requests/s (SEC fair access)
