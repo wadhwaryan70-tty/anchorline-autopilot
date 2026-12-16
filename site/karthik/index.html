@@ -28,29 +28,41 @@ th{color:var(--mute);font-weight:500;white-space:nowrap;font-size:12px;backgroun
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:820px){.grid2{grid-template-columns:1fr}}
 svg text{fill:var(--mute);font-size:11px}
 footer{color:var(--mute);font-size:12px;padding:18px 24px;border-top:1px solid var(--line);max-width:1240px;margin:0 auto}
+
+body{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside.side{background:#fff;border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:16px;line-height:1.2}.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#5367ff,#00b386);flex:none}
+.pilot{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--mute)}.pilot b{color:var(--ink);display:block;font-size:13px}
+.side nav{display:flex;flex-direction:column;gap:2px}.side nav a{padding:9px 12px;border-radius:9px;color:var(--ink);text-decoration:none;font-weight:500}
+.side nav a:hover{background:var(--bg)}.side nav a[aria-current]{background:#eef0ff;color:var(--acc)}
+.side .st{margin-top:auto;font-size:12px;color:var(--mute)}.run{display:inline-block;background:#e6f7f1;color:#00805f;padding:3px 10px;border-radius:999px;font-weight:600;margin-bottom:6px}
+.run.bad{background:#fde8e4;color:#b3261e}
+.top h1{margin:0 0 2px;font-size:26px;font-weight:700}.top p{margin:0 0 18px;color:var(--mute)}
+.hero{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;margin-bottom:16px}@media(max-width:900px){.hero{grid-template-columns:1fr}}
+.big{font-size:40px;font-weight:700;letter-spacing:-.02em;margin:2px 0 6px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:600;font-size:13px;margin-right:8px}.pill.up{background:#e6f7f1}.pill.dn{background:#fde8e4}
+.ringbox{display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0 10px}.ringbox .c{position:relative;width:130px;height:130px}
+.ringbox .c div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:30px;font-weight:700}.ringbox .c small{font-size:12px;color:var(--mute);font-weight:400}
+@media(max-width:760px){body{grid-template-columns:1fr}aside.side{position:static;height:auto}}
 </style>
 </head>
 <body>
-<header>
-<h1>Anchorline Capital · Autopilot pilot</h1>
+<aside class="side">
+<div class="brand"><span class="logo"></span><span>Anchorline<br>Autopilot</span></div>
+<div class="pilot"><b>Paper pilot</b>Mon 14 to Fri 18 Dec 2026 · paper account</div>
 <nav aria-label="Views"><a href="../karthik/" aria-current="page">Investment desk</a><a href="../family/F01/" >Family view</a><a href="../anand/" >Owner summary</a></nav>
-<span class="mute">As of 16 Dec 12:43 ET / 16 Dec 23:13 IST</span>
-</header>
+<div class="st"><span class="run ">Running</span><br>Updated 16 Dec 12:53 ET / 16 Dec 23:23 IST</div>
+</aside>
+<div class="col">
 <main>
 
 
 
-<div class="kpis">
-<div class="kpi"><div class="l">NAV</div><div class="v">$100,000.00</div></div>
-<div class="kpi"><div class="l">Return since start</div><div class="v"><span class="up">+0.00%</span></div></div>
-<div class="kpi"><div class="l">SPY same period</div><div class="v"><span class="dn">-1.71%</span></div></div>
-<div class="kpi"><div class="l">Completed trades</div><div class="v">0 / 20</div></div>
-<div class="kpi"><div class="l">Win rate</div><div class="v"><span class="mute">n/a</span></div></div>
-<div class="kpi"><div class="l">Largest position</div><div class="v">0.0%</div></div>
-</div>
+<div class="top"><h1>Overview</h1><p>An autonomous, news-driven US equity pilot on a paper account. 0 open, 0 of 20 trades completed.</p></div>
+<div class="hero">
+<section><h2>Portfolio</h2><div class="mute">Portfolio value</div><div class="big">$100,000.00</div>
+<div><span class="pill up"><span class="up">+0.00%</span></span><span class="mute">since start · SPY <span class="dn">-1.71%</span></span></div>
 
-<div class="grid2">
-<section><h2>Equity vs SPY</h2>
 
 
 
@@ -70,15 +82,17 @@ footer{color:var(--mute);font-size:12px;padding:18px 24px;border-top:1px solid v
 <p class="mute" style="margin:4px 0 0">Solid: portfolio. Dashed: SPY. Percent change since the 14 Dec start.</p>
 
 </section>
-<section><h2>Pace</h2><table><tbody>
-<tr><td>Completed trades</td><td class="n">0 of 20</td></tr>
-<tr><td>Open positions</td><td class="n">0</td></tr>
-<tr><td>Sessions left (incl. today)</td><td class="n">3</td></tr>
+<section><h2>Pilot progress</h2>
+<div class="ringbox"><div class="c"><svg viewBox="0 0 130 130" width="130" height="130"><circle cx="65" cy="65" r="54" fill="none" stroke="#eef0f3" stroke-width="11"/><circle cx="65" cy="65" r="54" fill="none" stroke="#5367ff" stroke-width="11" stroke-linecap="round" stroke-dasharray="0.0 339.3" transform="rotate(-90 65 65)"/></svg><div>0<small>of 20</small></div></div><span class="mute">completed trades · 0 open</span></div>
+<table><tbody>
+<tr><td>Trades still needed</td><td class="n">20</td></tr>
 <tr><td>Entry sessions left</td><td class="n">2</td></tr>
-<tr><td>Entries needed per entry session</td><td class="n">10.0</td></tr>
-<tr><td>Realised P&amp;L</td><td class="n">$0.00</td></tr>
+<tr><td>Needed per entry session</td><td class="n">10.0</td></tr>
+<tr><td>Largest position</td><td class="n">0.0% (cap 10%)</td></tr>
+<tr><td>Win rate</td><td class="n">n/a</td></tr>
 </tbody></table><p class="mute">Pace never lowers the evidence bar. Quiet sessions are allowed.</p></section>
 </div>
+
 <section><h2>Open positions</h2><div class="tw"><table><thead><tr><th>Symbol</th><th class="n">Qty</th><th class="n">Entry</th><th class="n">Last</th><th class="n">P&amp;L</th><th class="n">% NAV</th><th>Entered</th><th>Forced exit by</th><th>Reason</th></tr></thead><tbody>
 <tr><td colspan="9" class="mute">No open positions.</td></tr>
 </tbody></table></div></section>
@@ -107,5 +121,6 @@ footer{color:var(--mute);font-size:12px;padding:18px 24px;border-top:1px solid v
 
 </main>
 <footer>Paper trading only ($100,000 simulated, Alpaca paper account). Learning exercise; nothing here is investment advice. Public read-only view; production would add authentication. Families shown are fictional.</footer>
+</div>
 </body>
 </html>
