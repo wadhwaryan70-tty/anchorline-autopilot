@@ -34,6 +34,11 @@ def main() -> int:
         print(len(site.build()), "pages")
     else:
         print(__doc__); return 2
+    if job in ("open", "midday", "exit"):
+        try:   # keep the dashboard fresh after every trading run
+            ledger.poll_fills(); ledger.snapshot(f"{job}-snapshot")
+        except Exception as e:  # noqa: BLE001
+            print("snapshot failed:", type(e).__name__)
     if job != "site":
         try:
             site.build()
