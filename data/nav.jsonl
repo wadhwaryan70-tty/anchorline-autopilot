@@ -1,3 +1,4 @@
 {"ts": "2026-12-16T16:57:58+00:00", "run_id": "open-snapshot", "day": "2026-12-16", "nav": 100000.0, "cash": 100000.0, "last_equity": 100000.0, "positions": [], "spy_close": 692.2, "spy_start": 705.35}
 {"ts": "2026-12-16T17:02:58+00:00", "run_id": "midday-snapshot", "day": "2026-12-16", "nav": 100000.0, "cash": 100000.0, "last_equity": 100000.0, "positions": [], "spy_close": 692.38, "spy_start": 705.35}
 {"ts": "2026-12-16T17:43:27+00:00", "run_id": "2026-12-16-mark", "day": "2026-12-16", "nav": 100000.0, "cash": 100000.0, "last_equity": 100000.0, "positions": [], "spy_close": 693.3, "spy_start": 705.35}
+{"ts": "2026-12-16T18:36:06+00:00", "run_id": "pm-snapshot", "day": "2026-12-16", "nav": 100000.0, "cash": 100000.0, "last_equity": 100000.0, "positions": [], "spy_close": 693.26, "spy_start": 705.35}
