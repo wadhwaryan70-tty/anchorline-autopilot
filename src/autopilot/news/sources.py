@@ -66,7 +66,7 @@ def yahoo_rss(symbols: list[str], hours: int = 24) -> list[dict]:
 
 def fetch_all(symbols: list[str], hours: int = 24) -> tuple[list[dict], dict]:
     items, health = [], {}
-    for name, fn in (("alpaca_news", alpaca_news), ("yahoo_rss", yahoo_rss)):
+    for name, fn in (("alpaca_news", alpaca_news),):   # yahoo_rss returned 0 usable items on 16 Dec (D7); kept in code, off
         try:
             got = fn(symbols, hours)
             items.extend(got)

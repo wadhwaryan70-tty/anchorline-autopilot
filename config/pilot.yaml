@@ -39,7 +39,7 @@ llm:
   fallback_model: "gemini-3.5-flash-lite"
   timeout_s: 90
   retry_waits_s: [5, 20, 60]
-  max_symbols_per_call: 25
+  max_symbols_per_call: 40
   # USD per 1M tokens, used only for the daily cost line
   price_in_per_m: 0.30
   price_out_per_m: 2.50

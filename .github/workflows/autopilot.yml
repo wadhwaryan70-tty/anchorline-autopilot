@@ -3,13 +3,16 @@ on:
   workflow_dispatch:
     inputs:
       job:
-        description: "open | midday | exit | mark | report | inbox | site"
+        description: "open | am | midday | pm | late | exit | mark | report | inbox | site"
         required: true
         default: site
   schedule:
     - cron: "40 13 * * MON-FRI"
     - cron: "50 14 * * MON-FRI"
+    - cron: "10 16 * * MON-FRI"
     - cron: "10 17 * * MON-FRI"
+    - cron: "40 18 * * MON-FRI"
+    - cron: "55 19 * * MON-FRI"
     - cron: "40 20 * * MON-FRI"
     - cron: "40 21 * * MON-FRI"
     - cron: "35 * * * *"

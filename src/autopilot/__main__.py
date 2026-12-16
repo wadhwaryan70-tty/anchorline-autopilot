@@ -18,7 +18,7 @@ def main() -> int:
         print(json.dumps({"paper_account": "verified", "nav": a["nav"], "cash": a["cash"], "market_open": c["is_open"],
                           "next_open": c["next_open"], "positions": len(broker.positions()),
                           "conditions": {k: v for k, v in config.conditions().items()}}, indent=2, default=str))
-    elif job in ("open", "midday"):
+    elif job in ("open", "am", "midday", "pm", "late"):
         print(json.dumps(jobs.trade(job, dry_run=dry), indent=2, default=str))
     elif job == "exit":
         print(json.dumps(jobs.exit_job(dry_run=dry), indent=2, default=str))
@@ -34,7 +34,7 @@ def main() -> int:
         print(len(site.build()), "pages")
     else:
         print(__doc__); return 2
-    if job in ("open", "midday", "exit"):
+    if job in ("open", "am", "midday", "pm", "late", "exit"):
         try:   # keep the dashboard fresh after every trading run
             ledger.poll_fills(); ledger.snapshot(f"{job}-snapshot")
         except Exception as e:  # noqa: BLE001
