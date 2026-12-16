@@ -1,2 +1,4 @@
 {"ts": "2026-12-16T16:57:34+00:00", "run_id": "2026-12-16-open", "job": "open", "status": "started", "dry_run": false}
 {"ts": "2026-12-16T16:57:57+00:00", "run_id": "2026-12-16-open", "job": "open", "status": "done", "dry_run": false, "buys": 0, "errors": []}
+{"ts": "2026-12-16T17:02:44+00:00", "run_id": "2026-12-16-midday", "job": "midday", "status": "started", "dry_run": false}
+{"ts": "2026-12-16T17:02:58+00:00", "run_id": "2026-12-16-midday", "job": "midday", "status": "done", "dry_run": false, "buys": 0, "errors": []}
