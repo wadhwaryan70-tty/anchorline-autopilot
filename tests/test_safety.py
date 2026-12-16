@@ -43,15 +43,15 @@ def test_redaction(monkeypatch):
     assert "AIza" not in log.path("errors").read_text()
 
 
-def test_repo_and_site_have_no_secrets_or_sender():
+def test_repo_and_site_have_no_secrets_or_sender(tmp_path):
     from autopilot import site
-    out = REPO / "site"
+    out = tmp_path / "site"
     site.build(out)
     bad = [re.compile(r"AIza[0-9A-Za-z_\-]{30,}"), re.compile(r"\bPK[A-Z0-9]{16,}\b"), re.compile(re.escape(os.environ.get("REAL_ALLOWED_SENDER", "never-match@invalid")), re.I),
            re.compile(r"[a-z]{4} [a-z]{4} [a-z]{4} [a-z]{4}")]
     files = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=REPO, capture_output=True, text=True).stdout.split()
-    for f in files + [str(p.relative_to(REPO)) for p in out.rglob("*.html")]:
-        p = REPO / f
+    for f in files + [str(p) for p in out.rglob("*.html")]:
+        p = Path(f) if f.startswith("/") else REPO / f
         if not p.is_file() or p.suffix in (".pyc",) or "tests/" in f:
             continue
         t = p.read_text(errors="ignore")
