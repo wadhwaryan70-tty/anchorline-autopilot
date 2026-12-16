@@ -8,3 +8,4 @@ __pycache__/
 data/raw/
 data/HALT.local
 .DS_Store
+worker/.wrangler/

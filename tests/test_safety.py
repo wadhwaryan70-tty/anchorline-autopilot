@@ -123,3 +123,12 @@ def test_trading_days():
     assert clock.trading_days_between("2026-12-16", "2026-12-17") == 1
     assert clock.trading_days_between("2026-12-18", "2026-12-21") == 1
     assert clock.run_id("open").endswith("-open")
+
+
+def test_worker_slots_match_trigger():
+    import trigger
+    js = (REPO / "worker/worker.js").read_text()
+    for hhmm, job in trigger.SLOTS.items():
+        assert f'"{hhmm}": "{job}"' in js, (hhmm, job)
+    toml = (REPO / "worker/wrangler.toml").read_text()
+    assert trigger.CRONS["tick"] in toml and len(trigger.CRONS) <= 5

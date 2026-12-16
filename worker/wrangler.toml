@@ -1,10 +1,12 @@
 name = "anchorline-autopilot-cron"
 main = "worker.js"
 compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
 
 [triggers]
-crons = ["30 13 * * MON-FRI", "15 13 * * MON-FRI", "40 14 * * MON-FRI", "0 16 * * MON-FRI", "0 17 * * MON-FRI", "30 18 * * MON-FRI", "45 19 * * MON-FRI", "30 20 * * MON-FRI", "30 21 * * MON-FRI", "5 * * * *"]
+crons = ["*/5 * * * MON-FRI"]
 
 # Secrets (set with wrangler secret put, never committed): GH_TOKEN (fine-grained, this repo only, Actions read/write)
 [vars]
-GH_REPO = "OWNER/REPO"
+GH_REPO = "wadhwaryan70-tty/anchorline-autopilot"
