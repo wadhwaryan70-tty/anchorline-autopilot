@@ -164,8 +164,8 @@ def run(dry_run: bool = False) -> dict:
     allowed = os.environ.get("ALLOWED_SENDER", "")
     user, pw = os.environ.get("BOT_GMAIL_ADDRESS", ""), os.environ.get("BOT_GMAIL_APP_PASSWORD", "")
     if not (allowed and user and pw):
-        log.error(run_id, "inbox", "mail settings missing")
-        return {"error": "mail settings missing"}
+        log.append("runs", {"run_id": run_id, "job": "inbox", "status": "skipped", "note": "bot mailbox not configured"})
+        return {"skipped": "bot mailbox not configured"}
     out = []
     try:
         M = imaplib.IMAP4_SSL("imap.gmail.com", 993, timeout=30)
