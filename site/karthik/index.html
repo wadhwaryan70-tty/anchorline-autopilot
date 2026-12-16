@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investment desk · Anchorline Autopilot</title>
+<style>
+:root{--bg:#0b0f14;--panel:#111821;--line:#1f2a36;--ink:#e6edf3;--mute:#8b9bab;--up:#3fb950;--dn:#f85149;--acc:#58a6ff;--warn:#d29922}
+*{box-sizing:border-box}html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--acc)}a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line)}
+header h1{font-size:16px;margin:0;letter-spacing:.02em}header nav a{margin-left:14px;color:var(--mute);text-decoration:none}header nav a[aria-current]{color:var(--ink);border-bottom:2px solid var(--acc)}
+main{padding:16px 20px;max-width:1280px;margin:0 auto}
+.banner{padding:8px 12px;border-radius:6px;margin-bottom:12px;font-weight:600}.stale{background:#3b2a00;color:#ffd479}.halt{background:#3d0d0d;color:#ffb3ad}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}.kpi .l{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.05em}.kpi .v{font-size:22px;font-weight:600;margin-top:2px}
+.up{color:var(--up)}.dn{color:var(--dn)}.mute{color:var(--mute)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:14px}
+section h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 10px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:500;white-space:nowrap}td.n,th.n{text-align:right;white-space:nowrap}
+.q{color:var(--mute);font-style:italic}.tag{display:inline-block;padding:1px 6px;border-radius:4px;background:#1c2733;color:var(--mute);font-size:11px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+svg text{fill:var(--mute);font-size:11px}
+footer{color:var(--mute);font-size:12px;padding:18px 20px;border-top:1px solid var(--line);max-width:1280px;margin:0 auto}
+</style>
+</head>
+<body>
+<header>
+<h1>Anchorline Capital · Autopilot pilot</h1>
+<nav aria-label="Views"><a href="../karthik/" aria-current="page">Investment desk</a><a href="../family/F01/" >Family view</a><a href="../anand/" >Owner summary</a></nav>
+<span class="mute">As of 16 Dec 11:40 ET / 16 Dec 22:10 IST</span>
+</header>
+<main>
+
+<div class="banner stale" role="status">STALE: data older than 26 hours (no snapshot yet).</div>
+
+<div class="kpis">
+<div class="kpi"><div class="l">NAV</div><div class="v">$100,000.00</div></div>
+<div class="kpi"><div class="l">Return since start</div><div class="v"><span class="up">+0.00%</span></div></div>
+<div class="kpi"><div class="l">SPY same period</div><div class="v"><span class="mute">n/a</span></div></div>
+<div class="kpi"><div class="l">Completed trades</div><div class="v">0 / 20</div></div>
+<div class="kpi"><div class="l">Win rate</div><div class="v"><span class="mute">n/a</span></div></div>
+<div class="kpi"><div class="l">Largest position</div><div class="v">0.0%</div></div>
+</div>
+
+<div class="grid2">
+<section><h2>Equity vs SPY</h2>
+
+<p class="mute">Equity chart appears after the first end-of-day snapshot.</p>
+</section>
+<section><h2>Pace</h2><table><tbody>
+<tr><td>Completed trades</td><td class="n">0 of 20</td></tr>
+<tr><td>Open positions</td><td class="n">0</td></tr>
+<tr><td>Sessions left (incl. today)</td><td class="n">3</td></tr>
+<tr><td>Entry sessions left</td><td class="n">2</td></tr>
+<tr><td>Entries needed per entry session</td><td class="n">10.0</td></tr>
+<tr><td>Realised P&amp;L</td><td class="n">$0.00</td></tr>
+</tbody></table><p class="mute">Pace never lowers the evidence bar. Quiet sessions are allowed.</p></section>
+</div>
+<section><h2>Open positions</h2><div class="tw"><table><thead><tr><th>Symbol</th><th class="n">Qty</th><th class="n">Entry</th><th class="n">Last</th><th class="n">P&amp;L</th><th class="n">% NAV</th><th>Entered</th><th>Forced exit by</th><th>Reason</th></tr></thead><tbody>
+<tr><td colspan="9" class="mute">No open positions.</td></tr>
+</tbody></table></div></section>
+<section><h2>Every trade</h2><div class="tw"><table><thead><tr><th>Symbol</th><th>Status</th><th>Entry</th><th>Exit</th><th class="n">Size % NAV</th><th class="n">Return</th><th class="n">P&amp;L</th><th>Reason and evidence</th><th>Source (trust at decision)</th></tr></thead><tbody>
+<tr><td colspan="9" class="mute">No trades yet.</td></tr>
+</tbody></table></div></section>
+<div class="grid2">
+<section><h2>Conditions in force (v0, pilot.yaml defaults)</h2><table><tbody>
+<tr><td>paused</td><td class="n">False</td></tr><tr><td>max_position_pct</td><td class="n">8.0</td></tr><tr><td>target_position_pct</td><td class="n">4.0</td></tr><tr><td>max_hold_days</td><td class="n">3</td></tr><tr><td>max_open_positions</td><td class="n">12</td></tr><tr><td>max_new_entries_per_day</td><td class="n">8</td></tr><tr><td>cash_reserve_pct</td><td class="n">10.0</td></tr><tr><td>stop_loss_pct</td><td class="n">4.0</td></tr><tr><td>min_confidence</td><td class="n">0.6</td></tr><tr><td>sector_blocklist</td><td class="n">[]</td></tr><tr><td>symbol_blocklist</td><td class="n">[]</td></tr><tr><td>symbol_watchlist</td><td class="n">[]</td></tr><tr><td>report_time_ist</td><td class="n">19:00</td></tr>
+</tbody></table>
+<h2 style="margin-top:12px">Conditions timeline</h2><p class="mute">No changes received. Defaults from config.</p></section>
+<section><h2>Source registry and trust</h2><table><thead><tr><th>Source</th><th>Type</th><th class="n">Weight</th><th class="n">α/β</th><th class="n">Closed trades</th></tr></thead><tbody>
+<tr><td>alpaca_news</td><td class="mute">wire (Benzinga via Alpaca News API, free with a paper account)</td><td class="n">0.68</td><td class="n">3/2</td><td class="n">0</td></tr><tr><td>yahoo_rss</td><td class="mute">aggregator RSS per ticker</td><td class="n">0.60</td><td class="n">2/2</td><td class="n">0</td></tr><tr><td>sec_edgar_8k</td><td class="mute">primary filing (8-K)</td><td class="n">0.73</td><td class="n">4/2</td><td class="n">0</td></tr>
+</tbody></table><p class="mute">Weight = 0.2 + 0.8 × α/(α+β). A closed trade that beats a 0.10% hurdle and SPY adds to α; otherwise β.</p></section>
+</div>
+<section><h2>Gate rejections (latest)</h2><div class="tw"><table><thead><tr><th>Run</th><th>Symbol</th><th>Side</th><th>Codes</th><th>Note</th></tr></thead><tbody>
+<tr><td colspan="5" class="mute">None.</td></tr>
+</tbody></table></div></section>
+<div class="grid2">
+<section><h2>Job health</h2><table><thead><tr><th>Job</th><th>Last success (UTC)</th></tr></thead><tbody><tr><td>open</td><td>never</td></tr><tr><td>midday</td><td>never</td></tr><tr><td>exit</td><td>never</td></tr><tr><td>mark</td><td>never</td></tr><tr><td>report</td><td>never</td></tr><tr><td>inbox</td><td>never</td></tr></tbody></table></section>
+<section><h2>Daily cost to run</h2><table><thead><tr><th>Day</th><th class="n">LLM calls</th><th class="n">Tokens in/out</th><th class="n">LLM</th><th class="n">Infra</th><th class="n">Total</th></tr></thead><tbody>
+<tr><td colspan="6" class="mute">First cost row after the first end-of-day mark.</td></tr>
+<tr><td colspan="5"><b>Cumulative</b></td><td class="n"><b>$0.0000</b></td></tr></tbody></table>
+<p class="mute">Email log: 0 verified, 0 ignored (logged by hash only).</p></section>
+</div>
+
+</main>
+<footer>Paper trading only ($100,000 simulated, Alpaca paper account). Learning exercise; nothing here is investment advice. Public read-only view; production would add authentication. Families shown are fictional.</footer>
+</body>
+</html>
