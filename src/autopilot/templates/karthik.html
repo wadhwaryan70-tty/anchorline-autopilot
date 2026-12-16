@@ -1,25 +1,21 @@
 {% extends "base.html" %}{% from "macros.html" import pct, usd, link, chart %}
 {% block body %}
-<div class="kpis">
-<div class="kpi"><div class="l">NAV</div><div class="v">{{ usd(v.nav) }}</div></div>
-<div class="kpi"><div class="l">Return since start</div><div class="v">{{ pct(v.ret_pct) }}</div></div>
-<div class="kpi"><div class="l">SPY same period</div><div class="v">{{ pct(v.spy_ret_pct) }}</div></div>
-<div class="kpi"><div class="l">Completed trades</div><div class="v">{{ v.completed }} / {{ v.target }}</div></div>
-<div class="kpi"><div class="l">Win rate</div><div class="v">{% if v.win_rate is none %}<span class="mute">n/a</span>{% else %}{{ '%.0f'|format(v.win_rate) }}%{% endif %}</div></div>
-<div class="kpi"><div class="l">Largest position</div><div class="v">{{ '%.1f'|format(v.largest_pct) }}%</div></div>
-</div>
-{% if v.errors %}<section><h2>Errors (latest)</h2><div class="tw"><table><thead><tr><th>Time (UTC)</th><th>Run</th><th>Stage</th><th>Error</th></tr></thead><tbody>{% for e in v.errors|reverse %}{% if loop.index <= 8 %}<tr><td>{{ e.ts[:16] }}</td><td>{{ e.run_id }}</td><td>{{ e.stage }}</td><td>{{ e.error }}</td></tr>{% endif %}{% endfor %}</tbody></table></div></section>{% endif %}
-<div class="grid2">
-<section><h2>Equity vs SPY</h2>{{ chart(v.series, v.start_nav) }}</section>
-<section><h2>Pace</h2><table><tbody>
-<tr><td>Completed trades</td><td class="n">{{ v.completed }} of {{ v.target }}</td></tr>
-<tr><td>Open positions</td><td class="n">{{ v.open|length }}</td></tr>
-<tr><td>Sessions left (incl. today)</td><td class="n">{{ v.sessions_left }}</td></tr>
+<div class="top"><h1>Overview</h1><p>An autonomous, news-driven US equity pilot on a paper account. {{ v.open|length }} open, {{ v.completed }} of {{ v.target }} trades completed.</p></div>
+<div class="hero">
+<section><h2>Portfolio</h2><div class="mute">Portfolio value</div><div class="big">{{ usd(v.nav) }}</div>
+<div><span class="pill {{ 'up' if (v.ret_pct or 0) >= 0 else 'dn' }}">{{ pct(v.ret_pct) }}</span><span class="mute">since start · SPY {{ pct(v.spy_ret_pct) }}</span></div>
+{{ chart(v.series, v.start_nav) }}</section>
+<section><h2>Pilot progress</h2>
+<div class="ringbox"><div class="c"><svg viewBox="0 0 130 130" width="130" height="130"><circle cx="65" cy="65" r="54" fill="none" stroke="#eef0f3" stroke-width="11"/><circle cx="65" cy="65" r="54" fill="none" stroke="#5367ff" stroke-width="11" stroke-linecap="round" stroke-dasharray="{{ '%.1f'|format(339.3*[v.completed/v.target,1]|min) }} 339.3" transform="rotate(-90 65 65)"/></svg><div>{{ v.completed }}<small>of {{ v.target }}</small></div></div><span class="mute">completed trades · {{ v.open|length }} open</span></div>
+<table><tbody>
+<tr><td>Trades still needed</td><td class="n">{{ [v.target - v.completed, 0]|max }}</td></tr>
 <tr><td>Entry sessions left</td><td class="n">{{ v.entry_sessions_left }}</td></tr>
-<tr><td>Entries needed per entry session</td><td class="n">{% if v.required_per_session is none %}n/a{% else %}{{ '%.1f'|format(v.required_per_session) }}{% endif %}</td></tr>
-<tr><td>Realised P&amp;L</td><td class="n">{{ usd(v.realized_pnl) }}</td></tr>
+<tr><td>Needed per entry session</td><td class="n">{% if v.required_per_session is none %}n/a{% else %}{{ '%.1f'|format(v.required_per_session) }}{% endif %}</td></tr>
+<tr><td>Largest position</td><td class="n">{{ '%.1f'|format(v.largest_pct) }}% (cap 10%)</td></tr>
+<tr><td>Win rate</td><td class="n">{% if v.win_rate is none %}n/a{% else %}{{ '%.0f'|format(v.win_rate) }}%{% endif %}</td></tr>
 </tbody></table><p class="mute">Pace never lowers the evidence bar. Quiet sessions are allowed.</p></section>
 </div>
+{% if v.errors %}<section><h2>Errors (latest)</h2><div class="tw"><table><thead><tr><th>Time (UTC)</th><th>Run</th><th>Stage</th><th>Error</th></tr></thead><tbody>{% for e in v.errors|reverse %}{% if loop.index <= 8 %}<tr><td>{{ e.ts[:16] }}</td><td>{{ e.run_id }}</td><td>{{ e.stage }}</td><td>{{ e.error }}</td></tr>{% endif %}{% endfor %}</tbody></table></div></section>{% endif %}
 <section><h2>Open positions</h2><div class="tw"><table><thead><tr><th>Symbol</th><th class="n">Qty</th><th class="n">Entry</th><th class="n">Last</th><th class="n">P&amp;L</th><th class="n">% NAV</th><th>Entered</th><th>Forced exit by</th><th>Reason</th></tr></thead><tbody>
 {% for t in v.open %}{% set p = (v.positions|selectattr('symbol','equalto',t.symbol)|list) %}<tr><td><b>{{ t.symbol }}</b></td><td class="n">{{ t.qty|int }}</td><td class="n">{{ usd(t.entry_price) }}</td><td class="n">{% if p %}{{ usd(p[0].current_price) }}{% else %}n/a{% endif %}</td><td class="n">{% if p %}{{ pct(p[0].unrealized_plpc*100) }}{% else %}n/a{% endif %}</td><td class="n">{% if p %}{{ '%.1f'|format(p[0].market_value / v.nav * 100) }}%{% else %}n/a{% endif %}</td><td>{{ t.entry_day }}</td><td>{{ t.forced_exit_by }}</td><td>{{ t.reason }} {{ link(t.url, 'source') }}</td></tr>{% else %}<tr><td colspan="9" class="mute">No open positions.</td></tr>{% endfor %}
 </tbody></table></div></section>
