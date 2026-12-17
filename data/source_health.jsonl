@@ -2,3 +2,4 @@
 {"ts": "2026-12-16T17:02:44+00:00", "run_id": "2026-12-16-midday", "alpaca_news": {"ok": true, "items": 79}}
 {"ts": "2026-12-16T18:36:05+00:00", "run_id": "2026-12-16-pm", "alpaca_news": {"ok": true, "items": 75}}
 {"ts": "2026-12-16T19:51:08+00:00", "run_id": "2026-12-16-late", "alpaca_news": {"ok": true, "items": 77}}
+{"ts": "2026-12-17T19:25:00+00:00", "run_id": "2026-12-17-open", "alpaca_news": {"ok": true, "items": 74}}
