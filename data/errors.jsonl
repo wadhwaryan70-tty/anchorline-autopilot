@@ -1,0 +1,4 @@
+{"ts": "2026-12-17T20:34:20+00:00", "run_id": "2026-12-17-am", "stage": "llm_unreachable", "error": "gemini-3.5-flash attempt 1: ReadTimeout"}
+{"ts": "2026-12-17T20:34:26+00:00", "run_id": "2026-12-17-am", "stage": "llm_unreachable", "error": "gemini-3.5-flash attempt 2: HTTPStatusError"}
+{"ts": "2026-12-17T20:34:51+00:00", "run_id": "2026-12-17-am", "stage": "llm_unreachable", "error": "gemini-3.5-flash attempt 3: HTTPStatusError"}
+{"ts": "2026-12-17T20:37:21+00:00", "run_id": "2026-12-17-am", "stage": "llm_unreachable", "error": "gemini-3.5-flash attempt 4: ReadTimeout"}
