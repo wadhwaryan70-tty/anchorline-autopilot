@@ -46,3 +46,5 @@
 {"ts": "2026-12-18T22:23:14+00:00", "run_id": "2026-12-18-pm", "job": "pm", "status": "started", "dry_run": false}
 {"ts": "2026-12-18T22:23:15+00:00", "run_id": "2026-12-18-pm", "job": "pm", "status": "done", "note": "market closed: no orders"}
 {"ts": "2026-12-18T22:59:04+00:00", "run_id": "2026-12-18-inbox-1759", "job": "inbox", "status": "done", "messages": 0}
+{"ts": "2026-12-18T23:16:03+00:00", "run_id": "2026-12-18-late", "job": "late", "status": "started", "dry_run": false}
+{"ts": "2026-12-18T23:16:05+00:00", "run_id": "2026-12-18-late", "job": "late", "status": "done", "note": "market closed: no orders"}
