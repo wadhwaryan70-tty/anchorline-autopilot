@@ -3,3 +3,4 @@
 {"ts": "2026-12-16T19:52:18+00:00", "run_id": "2026-12-16-late", "job": "late", "model": "gemini-3.5-flash", "prompt": "propose-v1", "prompt_hash": "ac47d07f2d00", "in_tokens": 3069, "out_tokens": 1414, "latency_s": 69.2}
 {"ts": "2026-12-17T19:25:25+00:00", "run_id": "2026-12-17-open", "job": "open", "model": "gemini-3.5-flash", "prompt": "propose-v1", "prompt_hash": "ac47d07f2d00", "in_tokens": 8874, "out_tokens": 3550, "latency_s": 24.2}
 {"ts": "2026-12-17T20:37:29+00:00", "run_id": "2026-12-17-am", "job": "am", "model": "gemini-3.5-flash-lite", "prompt": "propose-v1", "prompt_hash": "ac47d07f2d00", "in_tokens": 2853, "out_tokens": 1435, "latency_s": 7.6}
+{"ts": "2026-12-18T19:12:36+00:00", "run_id": "2026-12-18-inbox-1410", "job": "inbox", "model": "gemini-3.5-flash", "prompt": "conditions-v1", "prompt_hash": "0ce2d34d97aa", "in_tokens": 382, "out_tokens": 35, "latency_s": 42.8}
