@@ -1,1 +1,2 @@
 {"ts": "2026-12-17T20:37:45+00:00", "order_id": "a83b46ab-a93e-41e3-862a-0f05753ebd4f", "client_order_id": "ap-2026-12-17-open-BA-buy", "symbol": "BA", "side": "buy", "qty": 15.0, "price": 152.58, "filled_at": "2026-12-17T19:25:29.084457Z", "status": "filled"}
+{"ts": "2026-12-22T20:37:03+00:00", "order_id": "779c7028-a2df-4152-88df-d832e2b9dfc2", "client_order_id": "ap-2026-12-22-open-BA-sell", "symbol": "BA", "side": "sell", "qty": 15.0, "price": 161.18, "filled_at": "2026-12-22T20:35:34.082769631Z", "status": "filled"}
