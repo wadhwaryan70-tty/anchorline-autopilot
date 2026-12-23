@@ -32,3 +32,4 @@
 {"ts": "2026-12-22T21:25:55+00:00", "run_id": "am-snapshot", "day": "2026-12-22", "nav": 100128.99, "cash": 100128.99, "last_equity": 100128.99, "positions": [], "spy_close": 728.62, "spy_start": 705.35}
 {"ts": "2026-12-22T21:53:51+00:00", "run_id": "midday-snapshot", "day": "2026-12-22", "nav": 100128.99, "cash": 100128.99, "last_equity": 100128.99, "positions": [], "spy_close": 728.62, "spy_start": 705.35}
 {"ts": "2026-12-22T23:30:12+00:00", "run_id": "pm-snapshot", "day": "2026-12-22", "nav": 100128.99, "cash": 100128.99, "last_equity": 100128.99, "positions": [], "spy_close": 728.62, "spy_start": 705.35}
+{"ts": "2026-12-23T00:05:45+00:00", "run_id": "late-snapshot", "day": "2026-12-22", "nav": 100128.99, "cash": 100128.99, "last_equity": 100128.99, "positions": [], "spy_close": 728.62, "spy_start": 705.35}
