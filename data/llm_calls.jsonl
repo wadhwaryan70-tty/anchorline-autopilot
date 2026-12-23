@@ -5,3 +5,4 @@
 {"ts": "2026-12-17T20:37:29+00:00", "run_id": "2026-12-17-am", "job": "am", "model": "gemini-3.5-flash-lite", "prompt": "propose-v1", "prompt_hash": "ac47d07f2d00", "in_tokens": 2853, "out_tokens": 1435, "latency_s": 7.6}
 {"ts": "2026-12-18T19:12:36+00:00", "run_id": "2026-12-18-inbox-1410", "job": "inbox", "model": "gemini-3.5-flash", "prompt": "conditions-v1", "prompt_hash": "0ce2d34d97aa", "in_tokens": 382, "out_tokens": 35, "latency_s": 42.8}
 {"ts": "2026-12-22T20:37:02+00:00", "run_id": "2026-12-22-open", "job": "open", "model": "gemini-3.5-flash", "prompt": "propose-v1", "prompt_hash": "ac47d07f2d00", "in_tokens": 7271, "out_tokens": 2174, "latency_s": 78.5}
+{"ts": "2026-12-23T20:16:26+00:00", "run_id": "2026-12-23-open", "job": "open", "model": "gemini-3.5-flash", "prompt": "propose-v1", "prompt_hash": "ac47d07f2d00", "in_tokens": 6742, "out_tokens": 3203, "latency_s": 57.4}

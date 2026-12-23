@@ -103,3 +103,5 @@
 {"ts": "2026-12-23T10:40:49+00:00", "run_id": "2026-12-23-inbox-0540", "job": "inbox", "status": "done", "messages": 0}
 {"ts": "2026-12-23T18:04:38+00:00", "run_id": "2026-12-23-inbox-1304", "job": "inbox", "status": "done", "messages": 0}
 {"ts": "2026-12-23T19:42:32+00:00", "run_id": "2026-12-23-report", "job": "report", "status": "done"}
+{"ts": "2026-12-23T20:15:25+00:00", "run_id": "2026-12-23-open", "job": "open", "status": "started", "dry_run": false}
+{"ts": "2026-12-23T20:16:28+00:00", "run_id": "2026-12-23-open", "job": "open", "status": "done", "dry_run": false, "buys": 1, "errors": []}
