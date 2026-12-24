@@ -124,3 +124,5 @@
 {"ts": "2026-12-24T19:40:46+00:00", "run_id": "2026-12-24-report", "job": "report", "status": "done"}
 {"ts": "2026-12-24T20:18:48+00:00", "run_id": "2026-12-24-open", "job": "open", "status": "started", "dry_run": false}
 {"ts": "2026-12-24T20:18:49+00:00", "run_id": "2026-12-24-open", "job": "open", "status": "done", "note": "market closed: no orders"}
+{"ts": "2026-12-24T21:15:52+00:00", "run_id": "2026-12-24-am", "job": "am", "status": "started", "dry_run": false}
+{"ts": "2026-12-24T21:15:52+00:00", "run_id": "2026-12-24-am", "job": "am", "status": "done", "note": "market closed: no orders"}
