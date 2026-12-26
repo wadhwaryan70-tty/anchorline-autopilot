@@ -154,3 +154,5 @@
 {"ts": "2026-12-26T00:32:47+00:00", "run_id": "2026-12-25-exit", "job": "exit", "status": "started", "dry_run": false}
 {"ts": "2026-12-26T00:32:47+00:00", "run_id": "2026-12-25-exit", "job": "exit", "status": "done", "dry_run": false, "errors": []}
 {"ts": "2026-12-26T01:29:21+00:00", "run_id": "2026-12-25-inbox-2029", "job": "inbox", "status": "done", "messages": 0}
+{"ts": "2026-12-26T01:46:02+00:00", "run_id": "2026-12-25-mark", "job": "mark", "status": "started"}
+{"ts": "2026-12-26T01:46:02+00:00", "run_id": "2026-12-25-mark", "job": "mark", "status": "done", "errors": []}
