@@ -208,3 +208,4 @@
 {"ts": "2026-12-30T21:00:55+00:00", "run_id": "2026-12-30-open", "job": "open", "status": "done", "dry_run": false, "buys": 0, "errors": []}
 {"ts": "2026-12-30T22:01:42+00:00", "run_id": "2026-12-30-am", "job": "am", "status": "started", "dry_run": false}
 {"ts": "2026-12-30T22:01:43+00:00", "run_id": "2026-12-30-am", "job": "am", "status": "done", "note": "market closed: no orders"}
+{"ts": "2026-12-30T22:19:57+00:00", "run_id": "2026-12-30-inbox-1719", "job": "inbox", "status": "done", "messages": 0}
