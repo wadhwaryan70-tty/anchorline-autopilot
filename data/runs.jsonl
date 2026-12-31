@@ -227,3 +227,5 @@
 {"ts": "2026-12-31T21:06:10+00:00", "run_id": "2026-12-31-open", "job": "open", "status": "done", "note": "market closed: no orders"}
 {"ts": "2026-12-31T21:51:17+00:00", "run_id": "2026-12-31-am", "job": "am", "status": "started", "dry_run": false}
 {"ts": "2026-12-31T21:51:17+00:00", "run_id": "2026-12-31-am", "job": "am", "status": "done", "note": "market closed: no orders"}
+{"ts": "2026-12-31T22:37:49+00:00", "run_id": "2026-12-31-midday", "job": "midday", "status": "started", "dry_run": false}
+{"ts": "2026-12-31T22:37:49+00:00", "run_id": "2026-12-31-midday", "job": "midday", "status": "done", "note": "market closed: no orders"}
