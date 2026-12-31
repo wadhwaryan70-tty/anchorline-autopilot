@@ -215,3 +215,5 @@
 {"ts": "2026-12-30T23:57:21+00:00", "run_id": "2026-12-30-pm", "job": "pm", "status": "done", "note": "market closed: no orders"}
 {"ts": "2026-12-31T00:47:23+00:00", "run_id": "2026-12-30-late", "job": "late", "status": "started", "dry_run": false}
 {"ts": "2026-12-31T00:47:24+00:00", "run_id": "2026-12-30-late", "job": "late", "status": "done", "note": "market closed: no orders"}
+{"ts": "2026-12-31T01:17:56+00:00", "run_id": "2026-12-30-exit", "job": "exit", "status": "started", "dry_run": false}
+{"ts": "2026-12-31T01:17:56+00:00", "run_id": "2026-12-30-exit", "job": "exit", "status": "done", "dry_run": false, "errors": []}
