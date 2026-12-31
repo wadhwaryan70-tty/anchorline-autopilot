@@ -223,3 +223,5 @@
 {"ts": "2026-12-31T11:26:10+00:00", "run_id": "2026-12-31-inbox-0626", "job": "inbox", "status": "done", "messages": 0}
 {"ts": "2026-12-31T18:56:26+00:00", "run_id": "2026-12-31-inbox-1356", "job": "inbox", "status": "done", "messages": 0}
 {"ts": "2026-12-31T20:42:08+00:00", "run_id": "2026-12-31-report", "job": "report", "status": "done"}
+{"ts": "2026-12-31T21:06:09+00:00", "run_id": "2026-12-31-open", "job": "open", "status": "started", "dry_run": false}
+{"ts": "2026-12-31T21:06:10+00:00", "run_id": "2026-12-31-open", "job": "open", "status": "done", "note": "market closed: no orders"}
