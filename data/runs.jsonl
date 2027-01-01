@@ -245,3 +245,5 @@
 {"ts": "2027-01-01T21:29:22+00:00", "run_id": "2027-01-01-open", "job": "open", "status": "done", "note": "market closed: no orders"}
 {"ts": "2027-01-01T22:13:56+00:00", "run_id": "2027-01-01-am", "job": "am", "status": "started", "dry_run": false}
 {"ts": "2027-01-01T22:13:58+00:00", "run_id": "2027-01-01-am", "job": "am", "status": "done", "note": "market closed: no orders"}
+{"ts": "2027-01-01T22:40:40+00:00", "run_id": "2027-01-01-midday", "job": "midday", "status": "started", "dry_run": false}
+{"ts": "2027-01-01T22:40:41+00:00", "run_id": "2027-01-01-midday", "job": "midday", "status": "done", "note": "market closed: no orders"}
