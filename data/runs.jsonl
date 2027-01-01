@@ -232,3 +232,5 @@
 {"ts": "2026-12-31T23:51:29+00:00", "run_id": "2026-12-31-pm", "job": "pm", "status": "started", "dry_run": false}
 {"ts": "2026-12-31T23:51:30+00:00", "run_id": "2026-12-31-pm", "job": "pm", "status": "done", "note": "market closed: no orders"}
 {"ts": "2027-01-01T00:53:09+00:00", "run_id": "2026-12-31-inbox-1953", "job": "inbox", "status": "done", "messages": 0}
+{"ts": "2027-01-01T01:04:53+00:00", "run_id": "2026-12-31-late", "job": "late", "status": "started", "dry_run": false}
+{"ts": "2027-01-01T01:04:54+00:00", "run_id": "2026-12-31-late", "job": "late", "status": "done", "note": "market closed: no orders"}
