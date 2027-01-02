@@ -256,3 +256,4 @@
 {"ts": "2027-01-02T01:36:56+00:00", "run_id": "2027-01-01-exit", "job": "exit", "status": "done", "dry_run": false, "errors": []}
 {"ts": "2027-01-02T02:12:52+00:00", "run_id": "2027-01-01-mark", "job": "mark", "status": "started"}
 {"ts": "2027-01-02T02:12:53+00:00", "run_id": "2027-01-01-mark", "job": "mark", "status": "done", "errors": []}
+{"ts": "2027-01-02T06:56:21+00:00", "run_id": "2027-01-02-inbox-0156", "job": "inbox", "status": "done", "messages": 0}
