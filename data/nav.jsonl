@@ -88,3 +88,4 @@
 {"ts": "2027-01-01T22:13:59+00:00", "run_id": "am-snapshot", "day": "2027-01-01", "nav": 100110.94, "cash": 100110.94, "last_equity": 100110.94, "positions": [], "spy_close": 723.07, "spy_start": 705.35}
 {"ts": "2027-01-01T22:40:42+00:00", "run_id": "midday-snapshot", "day": "2027-01-01", "nav": 100110.94, "cash": 100110.94, "last_equity": 100110.94, "positions": [], "spy_close": 723.07, "spy_start": 705.35}
 {"ts": "2027-01-02T00:02:15+00:00", "run_id": "pm-snapshot", "day": "2027-01-01", "nav": 100110.94, "cash": 100110.94, "last_equity": 100110.94, "positions": [], "spy_close": 723.07, "spy_start": 705.35}
+{"ts": "2027-01-02T01:00:52+00:00", "run_id": "late-snapshot", "day": "2027-01-01", "nav": 100110.94, "cash": 100110.94, "last_equity": 100110.94, "positions": [], "spy_close": 723.07, "spy_start": 705.35}
